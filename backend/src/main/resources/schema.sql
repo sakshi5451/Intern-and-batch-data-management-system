@@ -1,0 +1,17 @@
+CREATE TABLE IF NOT EXISTS batches (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    start_date DATE NOT NULL,
+    end_date DATE NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS interns (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    intern_id VARCHAR(50) NOT NULL UNIQUE,
+    name VARCHAR(255) NOT NULL,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    mobile VARCHAR(15) NOT NULL,
+    id_card_type VARCHAR(20) NOT NULL,
+    joining_date DATE NOT NULL,
+    batch_id BIGINT NOT NULL,
+    FOREIGN KEY (batch_id) REFERENCES batches(id) ON DELETE CASCADE
+);

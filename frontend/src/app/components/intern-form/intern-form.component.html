@@ -1,0 +1,55 @@
+<h2>{{ isEditMode ? 'Edit Intern' : 'Add Intern' }}</h2>
+
+<form [formGroup]="internForm" (ngSubmit)="onSubmit()" style="display: flex; flex-direction: column; max-width: 500px;">
+  
+  <mat-form-field appearance="outline">
+    <mat-label>Name</mat-label>
+    <input matInput formControlName="name">
+    <mat-error *ngIf="internForm.get('name')?.hasError('required')">Name is required</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Email</mat-label>
+    <input matInput type="email" formControlName="email">
+    <mat-error *ngIf="internForm.get('email')?.hasError('required')">Email is required</mat-error>
+    <mat-error *ngIf="internForm.get('email')?.hasError('email')">Invalid email format</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Mobile (10 digits)</mat-label>
+    <input matInput formControlName="mobile">
+    <mat-error *ngIf="internForm.get('mobile')?.hasError('required')">Mobile is required</mat-error>
+    <mat-error *ngIf="internForm.get('mobile')?.hasError('pattern')">Must be 10 digits</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>ID Card Type</mat-label>
+    <mat-select formControlName="idCardType">
+      <mat-option value="PREMIUM">PREMIUM</mat-option>
+      <mat-option value="FREE">FREE</mat-option>
+    </mat-select>
+    <mat-error *ngIf="internForm.get('idCardType')?.hasError('required')">Required</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Joining Date</mat-label>
+    <input matInput [matDatepicker]="picker" formControlName="joiningDate">
+    <mat-hint>MM/DD/YYYY</mat-hint>
+    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+    <mat-datepicker #picker></mat-datepicker>
+    <mat-error *ngIf="internForm.get('joiningDate')?.hasError('required')">Date is required</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Batch</mat-label>
+    <mat-select formControlName="batchId">
+      <mat-option *ngFor="let b of batches" [value]="b.id">Batch ID: {{b.id}} (Starts: {{b.startDate | date}})</mat-option>
+    </mat-select>
+    <mat-error *ngIf="internForm.get('batchId')?.hasError('required')">Batch is required</mat-error>
+  </mat-form-field>
+
+  <div style="margin-top: 15px;">
+    <button mat-raised-button color="primary" type="submit" [disabled]="internForm.invalid">Save</button>
+    <button mat-button type="button" routerLink="/interns" style="margin-left: 10px;">Cancel</button>
+  </div>
+</form>

@@ -1,0 +1,20 @@
+<h2>Add Batch</h2>
+
+<form [formGroup]="batchForm" (ngSubmit)="onSubmit()" style="display: flex; flex-direction: column; max-width: 400px;">
+  
+  <mat-form-field appearance="outline">
+    <mat-label>Start Date</mat-label>
+    <input matInput [matDatepicker]="picker" formControlName="startDate">
+    <mat-hint>MM/DD/YYYY</mat-hint>
+    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+    <mat-datepicker #picker></mat-datepicker>
+    <mat-error *ngIf="batchForm.get('startDate')?.hasError('required')">Start Date is required</mat-error>
+  </mat-form-field>
+
+  <p><em>Note: End date is automatically calculated as 6 months from the start date.</em></p>
+
+  <div style="margin-top: 15px;">
+    <button mat-raised-button color="primary" type="submit" [disabled]="batchForm.invalid">Save</button>
+    <button mat-button type="button" routerLink="/batches" style="margin-left: 10px;">Cancel</button>
+  </div>
+</form>
